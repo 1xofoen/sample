@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꿈꾸는 무지개 도서관</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1 style="cursor: pointer;" onclick="goHome()">🌈 꿈꾸는 무지개 도서관 📚</h1>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="page-section active">
+            <div class="welcome-banner">
+                <h2>어떤 이야기를 읽어볼까? 📖</h2>
+                <div class="story-container" style="margin-top: 30px;">
+                    <div class="story-card" onclick="openStoryDashboard('kongjwi')">
+                        <div class="story-icon">🐸</div>
+                        <h3>콩쥐팥쥐</h3>
+                    </div>
+                    <div class="story-card" onclick="openStoryDashboard('prince')">
+                        <div class="story-icon">⭐</div>
+                        <h3>어린왕자</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story Dashboard Section -->
+        <section id="story-dashboard" class="page-section">
+            <button class="back-btn" onclick="goHome()">🔙 처음으로</button>
+            <h2 id="dashboard-title">스토리 제목</h2>
+            
+            <div class="dashboard-menu">
+                <div class="dashboard-item" onclick="showReader()">
+                    <div class="dashboard-icon">📖</div>
+                    <h3>이야기 읽기</h3>
+                </div>
+                <div class="dashboard-item" onclick="showQuiz()">
+                    <div class="dashboard-icon">❓</div>
+                    <h3>퀴즈 풀기</h3>
+                </div>
+            </div>
+
+            <div id="dashboard-content" class="dashboard-content hidden">
+                <!-- Reader Content -->
+                <div id="reader-view" class="hidden">
+                    <div id="story-text" class="story-text"></div>
+                </div>
+
+                <!-- Quiz Content -->
+                <div id="quiz-view" class="hidden">
+                    <div class="quiz-container">
+                        <div id="quiz-question" class="question">퀴즈를 시작해볼까?</div>
+                        <div class="options" id="quiz-options">
+                            <button class="quiz-btn" onclick="startQuiz()">시작하기 🚀</button>
+                        </div>
+                        <div id="quiz-feedback" class="feedback"></div>
+                        <div id="quiz-score" class="score hidden">점수: <span id="score-val">0</span>점</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbot-container" class="chatbot-hidden">
+        <div class="chatbot-header">
+            <span>🤖 도서관 사서 봇</span>
+            <button class="close-bot" onclick="toggleChatbot()">✖</button>
+        </div>
+        <div class="chatbot-messages" id="chat-messages">
+            <div class="message bot">안녕? 나는 도서관 사서 봇이야! 무엇을 도와줄까?</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chat-input" placeholder="메시지를 입력해봐!" onkeypress="handleChatEnter(event)">
+            <button onclick="sendChatMessage()">전송</button>
+        </div>
+    </div>
+    
+    <button class="floating-bot-btn" onclick="toggleChatbot()">💬</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
